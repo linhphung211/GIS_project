@@ -1,0 +1,214 @@
+        /* --- THANH TÌM KIẾM GOOGLE STYLE (PHIÊN BẢN VIÊN THUỐC 💊) --- */
+
+/* 1. KHUNG BAO NGOÀI (Wrapper) */
+.leaflet-control-search {
+    position: fixed !important;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    
+    background: white;
+    border: none;
+    
+    /* BO TRÒN CỰC ĐẠI: 50px là tròn xoe luôn */
+    border-radius: 50px !important; 
+    
+    /* Đổ bóng đậm đà hơn tí cho nó nổi lên */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2) !important;
+    
+    padding: 0;
+    margin: 0;
+    width: auto !important;
+    height: auto !important;
+}
+
+/* 2. Ô NHẬP LIỆU (Input) - THỦ PHẠM GÂY VUÔNG LÀ ĐÂY */
+.leaflet-control-search .search-input {
+    width: 350px !important;  /* Dài ra tí nữa cho đẹp */
+    height: 48px !important;  /* Cao ráo */
+    
+    /* Xóa sạch viền cũ */
+    border: none !important;
+    outline: none !important;
+    
+    /* BẮT BUỘC PHẢI BO TRÒN THEO KHUNG */
+    border-radius: 50px !important; 
+    
+    padding-left: 25px !important; /* Thụt đầu dòng sâu vào */
+    font-size: 16px;
+    font-family: 'Arial', sans-serif;
+    background: transparent; /* Nền trong suốt để lộ cái bo tròn của khung */
+    margin: 0 !important;
+    
+    /* Màu chữ xám đen chuẩn Google */
+    color: #202124; 
+}
+
+/* 3. NÚT HỦY (Dấu X) */
+.leaflet-control-search .search-cancel {
+    position: absolute;
+    right: 18px;
+    top: 14px;
+    color: #70757a;
+    font-size: 20px;
+    text-decoration: none;
+    display: block;
+    cursor: pointer;
+}
+
+/* 4. Ẩn nút kính lúp (Vì mình đã style input xịn rồi) */
+.leaflet-control-search .search-button { 
+    display: none !important; 
+}
+
+/* 5. BẢNG GỢI Ý (Dropdown) */
+.leaflet-control-search .search-tooltip {
+    position: fixed !important;
+    top: 75px; 
+    left: 50%;
+    transform: translateX(-50%);
+    width: 360px !important; /* Rộng hơn input tí xíu */
+    
+    max-height: 300px;
+    overflow-y: auto;
+    
+    background: white;
+    border-radius: 12px; /* Gợi ý thì bo ít thôi */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border: none !important;
+    z-index: 9998;
+}
+
+/* Dòng gợi ý */
+.leaflet-control-search .search-tip {
+    padding: 12px 20px;
+    font-size: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    color: #202124;
+    background: white;
+}
+
+/* Hiệu ứng khi rê chuột vào gợi ý */
+.leaflet-control-search .search-tip:hover {
+    background-color: #f1f3f4;
+}
+
+/* Bo góc cho dòng đầu và dòng cuối của gợi ý */
+.leaflet-control-search .search-tip:first-child {
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+.leaflet-control-search .search-tip:last-child {
+    border-bottom: none;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+        /* --- Style cơ bản --- */
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+        }
+        
+        #map { 
+            height: 100vh; 
+            width: 100%;   
+        }
+
+        /* --- Style cho Popup --- */
+        .leaflet-popup-content-wrapper {
+            border-radius: 8px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+        } /* <--- LÚC NÃY ANH THIẾU DẤU NÀY NÈ! */
+    
+        /* --- Style cho Bảng Chú Thích (Legend) --- */
+        .legend {
+            background: white;       
+            line-height: 1.5em;      
+            padding: 10px 15px;      
+            box-shadow: 0 0 15px rgba(0,0,0,0.2); 
+            border-radius: 8px;      
+            font-family: Arial, sans-serif;
+            color: #555;
+        }
+
+        .legend h4 {
+            margin: 0 0 5px;
+            color: #333;
+            font-size: 14px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .legend i {
+            width: 20px;
+            height: 20px;
+            float: left;
+            margin-right: 8px;
+            opacity: 0.8;
+            border-radius: 3px;
+        }
+
+        /* --- NÚT ĐỊNH VỊ (LOCATE BUTTON) --- */
+.leaflet-control-locate {
+    background: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%; /* Tròn xoe */
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid white; /* Viền trắng */
+}
+
+.leaflet-control-locate:hover {
+    background-color: #f4f4f4; /* Rê chuột vào hơi tối đi tí */
+}
+
+/* Icon tâm ngắm bên trong */
+.locate-icon {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #666;
+    border-radius: 50%;
+    position: relative;
+}
+.locate-icon::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px; height: 8px;
+    background: #666;
+    border-radius: 50%;
+}
+
+.chart-panel {
+    position: fixed;
+    bottom: 20px;      /* Nằm dưới */
+    left: 20px;        /* Nằm góc trái, thay vì right */
+    width: 320px;
+    padding: 15px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    font-family: Arial;
+    z-index: 9999;
+    transition: 0.3s;
+}
+
+.chart-panel.hidden {
+    transform: translateX(-400px);  /* Ẩn sang trái */
+    opacity: 0;
+}
+
+#panelChart {
+    width: 100% !important;
+    height: 180px !important;
+}
