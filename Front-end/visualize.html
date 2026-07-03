@@ -6,22 +6,29 @@
     <title>Bản đồ Full Option - Phân Lớp Chuẩn</title>
     
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    
-    <link rel="stylesheet" href="https://unpkg.com/leaflet-search@2.9.8/dist/leaflet-search.src.css" />
-
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    
     <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
-    <script src="https://unpkg.com/leaflet-search@2.9.8/dist/leaflet-search.src.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
     
-    <script src="wwwroot/visualize.js" defer></script>
+    <script type="module" src="assets/js/main.js"></script>
     
-    <link rel="stylesheet" href="wwwroot/visualize.css">
+    <link rel="stylesheet" href="assets/visualize.css">
  
 </head>
 <body>
-
+    <div id="custom-search-container">
+        <div class="search-box">
+            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="custom-search-input" placeholder="Tìm kiếm địa điểm, khu vực..." autocomplete="off">
+            <button id="custom-search-clear" class="hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div id="custom-search-results" class="search-results hidden"></div>
+    </div>
+    
     <div id="map"></div>
     <div id="chartPanel" class="chart-panel hidden">
         <h3 id="panelTitle"></h3>

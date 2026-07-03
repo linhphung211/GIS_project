@@ -33,10 +33,10 @@ def compute_and_store(measure_date: date = None):
     # ============================
     # 1. Chặn chạy trước 17:00
     # ============================
-    # if now.hour < 17:
-    #     logger.info("⏳ Bỏ qua: hiện tại %02d:%02d — chưa đến giờ cập nhật (17h).", 
-    #                 now.hour, now.minute)
-    #     return False
+    if now.hour < 17:
+        logger.info("⏳ Bỏ qua: hiện tại %02d:%02d — chưa đến giờ cập nhật (17h).", 
+                    now.hour, now.minute)
+        return False
 
     # ============================
     # 2. Xác định ngày đo

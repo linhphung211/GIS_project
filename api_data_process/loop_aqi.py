@@ -1,16 +1,25 @@
 import time
 import subprocess
 import datetime
+import os
+import sys
 
 # ===============================
-# CẤU HÌNH
+# CẤU HÌNH (TƯƠNG THÍCH WSL / LINUX)
 # ===============================
 
-PYTHON_EXE = r"C:\Users\linh\AppData\Local\Programs\Python\Python311\python.exe"
-SCRIPT = r"D:\GISProject\api_data_process\waqi_aqi_pipeline.py"
-INTERVAL = 300  # 300 giây = 5 phút (bạn có thể đổi)
+# Tự động lấy thư mục hiện hành của script này
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-LOG_FILE = r"D:\GISProject\api_data_process\aqi_log.txt"
+# Tự động sử dụng môi trường Python hiện tại (system hoặc venv)
+PYTHON_EXE = sys.executable
+
+# Trỏ tự động đến các file cùng thư mục
+SCRIPT_WAQI = os.path.join(BASE_DIR, "waqi_aqi_pipeline.py")
+SCRIPT_COMMUNE = os.path.join(BASE_DIR, "pipeline_commune_avg.py")
+LOG_FILE = os.path.join(BASE_DIR, "aqi_log.txt")
+
+INTERVAL = 300  # 300 giây = 5 phút
 
 
 # ===============================
@@ -26,11 +35,18 @@ def write_log(msg: str):
 # ===============================
 def run_pipeline():
     try:
-        write_log("BẮT ĐẦU chạy pipeline...")
-        subprocess.run([PYTHON_EXE, SCRIPT], check=True)
-        write_log("✔ HOÀN TẤT pipeline thành công!")
+        write_log("BẮT ĐẦU chạy pipeline WAQI (Nội suy không gian)...")
+        subprocess.run([PYTHON_EXE, SCRIPT_WAQI], check=True)
+        write_log("✔ HOÀN TẤT pipeline WAQI!")
+
+        write_log("BẮT ĐẦU chạy pipeline Commune (Tính trung bình phường/xã)...")
+        subprocess.run([PYTHON_EXE, SCRIPT_COMMUNE], check=True)
+        write_log("✔ HOÀN TẤT pipeline Commune!")
+        
+    except subprocess.CalledProcessError as e:
+        write_log(f"❌ LỖI PROCESS (Tiến trình bị dừng): {e}")
     except Exception as e:
-        write_log(f"❌ LỖI pipeline: {e}")
+        write_log(f"❌ LỖI HỆ THỐNG: {e}")
 
 
 # ===============================

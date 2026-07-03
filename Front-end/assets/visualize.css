@@ -1,110 +1,132 @@
-        /* --- THANH TÌM KIẾM GOOGLE STYLE (PHIÊN BẢN VIÊN THUỐC 💊) --- */
-
-/* 1. KHUNG BAO NGOÀI (Wrapper) */
-.leaflet-control-search {
-    position: fixed !important;
+/* =========================================
+   CUSTOM SEARCH CONTAINER (MODERN UI)
+   ========================================= */
+#custom-search-container {
+    position: fixed;
     top: 20px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 9999;
-    
-    background: white;
+    width: 90%;
+    max-width: 450px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    padding: 8px 16px;
+    border: 1px solid rgba(200, 200, 200, 0.3);
+    transition: all 0.3s ease;
+}
+
+.search-box:focus-within {
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+    background: #fff;
+    transform: translateY(-2px);
+}
+
+.search-icon {
+    width: 20px;
+    height: 20px;
+    color: #5f6368;
+    margin-right: 12px;
+}
+
+#custom-search-input {
+    flex: 1;
     border: none;
-    
-    /* BO TRÒN CỰC ĐẠI: 50px là tròn xoe luôn */
-    border-radius: 50px !important; 
-    
-    /* Đổ bóng đậm đà hơn tí cho nó nổi lên */
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2) !important;
-    
-    padding: 0;
-    margin: 0;
-    width: auto !important;
-    height: auto !important;
-}
-
-/* 2. Ô NHẬP LIỆU (Input) - THỦ PHẠM GÂY VUÔNG LÀ ĐÂY */
-.leaflet-control-search .search-input {
-    width: 350px !important;  /* Dài ra tí nữa cho đẹp */
-    height: 48px !important;  /* Cao ráo */
-    
-    /* Xóa sạch viền cũ */
-    border: none !important;
-    outline: none !important;
-    
-    /* BẮT BUỘC PHẢI BO TRÒN THEO KHUNG */
-    border-radius: 50px !important; 
-    
-    padding-left: 25px !important; /* Thụt đầu dòng sâu vào */
+    outline: none;
+    background: transparent;
     font-size: 16px;
-    font-family: 'Arial', sans-serif;
-    background: transparent; /* Nền trong suốt để lộ cái bo tròn của khung */
-    margin: 0 !important;
-    
-    /* Màu chữ xám đen chuẩn Google */
-    color: #202124; 
-}
-
-/* 3. NÚT HỦY (Dấu X) */
-.leaflet-control-search .search-cancel {
-    position: absolute;
-    right: 18px;
-    top: 14px;
-    color: #70757a;
-    font-size: 20px;
-    text-decoration: none;
-    display: block;
-    cursor: pointer;
-}
-
-/* 4. Ẩn nút kính lúp (Vì mình đã style input xịn rồi) */
-.leaflet-control-search .search-button { 
-    display: none !important; 
-}
-
-/* 5. BẢNG GỢI Ý (Dropdown) */
-.leaflet-control-search .search-tooltip {
-    position: fixed !important;
-    top: 75px; 
-    left: 50%;
-    transform: translateX(-50%);
-    width: 360px !important; /* Rộng hơn input tí xíu */
-    
-    max-height: 300px;
-    overflow-y: auto;
-    
-    background: white;
-    border-radius: 12px; /* Gợi ý thì bo ít thôi */
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    border: none !important;
-    z-index: 9998;
-}
-
-/* Dòng gợi ý */
-.leaflet-control-search .search-tip {
-    padding: 12px 20px;
-    font-size: 15px;
-    border-bottom: 1px solid #f0f0f0;
-    cursor: pointer;
     color: #202124;
-    background: white;
+    padding: 6px 0;
 }
 
-/* Hiệu ứng khi rê chuột vào gợi ý */
-.leaflet-control-search .search-tip:hover {
-    background-color: #f1f3f4;
+#custom-search-input::placeholder {
+    color: #9aa0a6;
 }
 
-/* Bo góc cho dòng đầu và dòng cuối của gợi ý */
-.leaflet-control-search .search-tip:first-child {
-    border-top-left-radius: 12px;
-    border-top-right-radius: 12px;
+#custom-search-clear {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #5f6368;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.2s;
 }
-.leaflet-control-search .search-tip:last-child {
+
+#custom-search-clear:hover {
+    background: #f1f3f4;
+    color: #202124;
+}
+
+#custom-search-clear svg {
+    width: 18px;
+    height: 18px;
+}
+
+.search-results {
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    max-height: 350px;
+    overflow-y: auto;
+    border: 1px solid rgba(200, 200, 200, 0.2);
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.search-results.hidden {
+    display: none;
+}
+
+.search-result-item {
+    padding: 12px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid #f1f3f4;
+    transition: background 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.search-result-item:last-child {
     border-bottom: none;
-    border-bottom-left-radius: 12px;
-    border-bottom-right-radius: 12px;
 }
+
+.search-result-item:hover {
+    background: #f8f9fa;
+}
+
+.result-title {
+    font-size: 15px;
+    color: #202124;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.result-address {
+    font-size: 13px;
+    color: #5f6368;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 
         /* --- Style cơ bản --- */
         body { 
